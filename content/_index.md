@@ -71,7 +71,7 @@ sections:
   - block: collection
     id: conference
     content:
-      title: Conference Papers
+      title: Conference Presentations
       filters:
         folders:
           - publications
