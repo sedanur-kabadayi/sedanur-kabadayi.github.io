@@ -1,7 +1,7 @@
 ---
 title: "Allosteric targeting of a conserved Coronaviridae polymerase pocket with de novo designed binders"
 date: 2026-11-17
-publication: "BIOINFO/GIW ISCB-Asia 2026 (poster)"
+publication: "BIOINFO/GIW ISCB-Asia 2026"
 publication_types: ["paper-conference"]
 awards:
   - name: "KSBi Excellent Poster Award"
