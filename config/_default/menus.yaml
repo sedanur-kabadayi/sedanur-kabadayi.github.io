@@ -7,6 +7,9 @@ main:
   - name: Bio
     url: /
     weight: 10
+  - name: Awards
+    url: /#awards
+    weight: 17
   - name: Publications
     url: /#publications
     weight: 20

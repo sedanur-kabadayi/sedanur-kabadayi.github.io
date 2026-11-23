@@ -1,0 +1,33 @@
+{{/* Hugo Blox: Markdown (site override) */}}
+{{/* Same as the theme block, but the column uses the Experience section's width
+     (max-w-4xl) instead of max-w-prose so the sections line up, the text is
+     justified, and an optional `content.closing` is rendered centred. */}}
+
+{{/* Initialise */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $content := $block.content }}
+{{ if not (reflect.IsMap $content) }}{{ $content = dict }}{{ end }}
+{{ $title := "" }}
+{{ with index $content "title" }}{{ $title = printf "%v" . | emojify | $page.RenderString }}{{ end }}
+{{ $text := "" }}
+{{ with index $content "text" }}{{ $text = printf "%v" . | emojify | $page.RenderString | safeHTML }}{{ end }}
+{{/* Optional closing line(s), shown centred under the main text */}}
+{{ $closing := "" }}
+{{ with index $content "closing" }}{{ $closing = printf "%v" . | emojify | $page.RenderString | safeHTML }}{{ end }}
+
+<div class="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
+
+  {{ with $title }}
+  <h2 class="mb-10 text-3xl font-bold text-gray-900 dark:text-white text-center">
+    {{ . }}
+  </h2>
+  {{ end }}
+
+  {{/* We use DIV rather than P to support `prose` class and multiple paragraphs */}}
+  {{/* Main text is justified, including its last line, so both edges line up with the
+     neighbouring sections; text-balance keeps the lines similar in length so the last
+     line is not stretched from just a few words. */}}
+  {{ with $text }}<div class="prose prose-slate lg:prose-xl dark:prose-invert max-w-none text-justify text-balance [text-align-last:justify]">{{ . }}</div>{{ end }}
+  {{ with $closing }}<div class="prose prose-slate lg:prose-xl dark:prose-invert max-w-none text-center mt-5 lg:mt-6">{{ . }}</div>{{ end }}
+</div>

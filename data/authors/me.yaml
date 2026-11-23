@@ -66,6 +66,7 @@ experience:
 
   - role: Research Trainee
     org: Korea Institute of Science and Technology (KIST), Smart Farm Research Center
+    icon: hero/beaker
     start: 2022-08-01
     end: 2023-08-01
     summary: |
@@ -76,7 +77,28 @@ experience:
       Supervised by: Prof. Ho-Youn Kim.
   - role: Intern Researcher
     org: TÜBİTAK Marmara Research Center
+    icon: hero/beaker
     start: 2022-02-01
     end: 2022-08-01
     summary: |
       Peptide synthesis by SPPS. Recipient of the TÜBİTAK STAR scholarship.
+
+# Shown by the `resume-awards` block on the homepage. Only month and year of
+# `date` are displayed; the day just orders the cards (newest first).
+awards:
+  - title: KSBi Excellent Poster Award
+    awarder: Korean Society for Bioinformatics (KSBi)
+    event: BIOINFO/GIW ISCB-Asia 2026, Seoul
+    date: 2026-11-20
+    icon: hero/trophy
+    summary: |
+      For the poster "Allosteric targeting of a conserved Coronaviridae
+      polymerase pocket with de novo designed binders".
+  - title: Best Poster Prize
+    awarder: ISCB Student Council
+    event: 5th Asian Student Council Symposium 2026, Seoul
+    date: 2026-11-17
+    icon: hero/trophy
+    summary: |
+      For the poster "Allosteric targeting of a conserved Coronaviridae
+      polymerase pocket with de novo designed binders".

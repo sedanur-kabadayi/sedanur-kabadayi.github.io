@@ -47,10 +47,17 @@ sections:
         I work on finding allosteric and druggable pockets in viral polymerases.
         Before moving to computational work I spent several years in wet labs —
         peptide synthesis, extraction optimization, plant metabolomics.
-        
+      closing: |-
         Feel free to reach out if any of this overlaps with what you do.
     design:
       columns: '1'
+  - block: resume-awards
+    id: awards
+    content:
+      title: Awards
+      username: me
+    design:
+      date_format: 'Jan 2006'
   - block: collection
     id: publications
     content:

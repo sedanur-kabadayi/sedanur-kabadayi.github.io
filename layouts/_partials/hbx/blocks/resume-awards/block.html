@@ -1,0 +1,117 @@
+{{/* Hugo Blox: Awards (site override) */}}
+{{/* Reads `awards` from data/authors/<username>.yaml. Laid out as cards in the
+     same column width and card style as the Experience section. */}}
+
+{{/* Initialise */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $content := $block.content }}
+{{ if not (reflect.IsMap $content) }}{{ $content = dict }}{{ end }}
+{{ $design := $block.design }}
+{{ if not (reflect.IsMap $design) }}{{ $design = dict }}{{ end }}
+
+{{ $username := "me" }}
+{{ $username_raw := index $content "username" }}
+{{ if eq (printf "%T" $username_raw) "string" }}
+  {{ $username = strings.TrimSpace $username_raw }}
+{{ end }}
+{{ $profile := partial "functions/get_author_profile" $username }}
+
+{{ $date_format := "Jan 2006" }}
+{{ $date_format_raw := index $design "date_format" }}
+{{ if eq (printf "%T" $date_format_raw) "string" }}
+  {{ $date_format = strings.TrimSpace $date_format_raw | default "Jan 2006" }}
+{{ end }}
+
+{{ $awards := slice }}
+{{ if reflect.IsSlice $profile.awards }}
+  {{ range $profile.awards }}
+    {{ if reflect.IsMap . }}
+      {{ $title := "" }}
+      {{ $icon := "" }}
+      {{ $url := "" }}
+      {{ $awarder := "" }}
+      {{ $event := "" }}
+      {{ $date := "" }}
+      {{ $summary := "" }}
+      {{ with index . "title" }}{{ $title = strings.TrimSpace (printf "%v" .) }}{{ end }}
+      {{ with index . "icon" }}{{ $icon = strings.TrimSpace (printf "%v" .) }}{{ end }}
+      {{ with index . "url" }}{{ $url = strings.TrimSpace (printf "%v" .) }}{{ end }}
+      {{ with index . "awarder" }}{{ $awarder = strings.TrimSpace (printf "%v" .) }}{{ end }}
+      {{ with index . "event" }}{{ $event = strings.TrimSpace (printf "%v" .) }}{{ end }}
+      {{ with index . "date" }}{{ $date = strings.TrimSpace (printf "%v" .) }}{{ end }}
+      {{ with index . "summary" }}{{ $summary = strings.TrimSpace (printf "%v" .) }}{{ end }}
+      {{ if $title }}
+        {{ $awards = $awards | append (dict "title" $title "icon" $icon "url" $url "awarder" $awarder "event" $event "date" $date "summary" $summary) }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ $heading := "" }}
+{{ with index $content "title" }}{{ $heading = strings.TrimSpace (printf "%v" .) }}{{ end }}
+{{ $text := "" }}
+{{ with index $content "text" }}{{ $text = strings.TrimSpace (printf "%v" .) }}{{ end }}
+
+{{ if gt (len $awards) 0 }}
+<div class="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
+
+  {{ with $heading }}
+  <h2 class="mb-10 text-3xl font-bold text-gray-900 dark:text-white text-center">{{ . | markdownify | emojify }}</h2>
+  {{ end }}
+
+  {{ with $text }}
+  <div class="prose dark:prose-invert max-w-none mb-8 text-center text-gray-600 dark:text-gray-400">{{ . | emojify | $page.RenderString }}</div>
+  {{ end }}
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    {{ range sort $awards "date" "desc" }}
+    <div class="group relative flex gap-4 bg-white dark:bg-white/[0.02] backdrop-blur-sm rounded-xl border border-gray-200 dark:border-white/[0.06] p-6 hover:bg-gray-50 dark:hover:bg-white/[0.04] hover:border-primary-300 dark:hover:border-primary-500/30 transition-all duration-300 shadow-sm dark:shadow-none">
+
+      {{/* Icon */}}
+      <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/50 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+        {{ partial "functions/get_icon" (dict "name" (index . "icon" | default "hero/trophy") "attributes" "class='w-6 h-6 text-primary-600 dark:text-primary-400'") }}
+      </div>
+
+      <div class="min-w-0 flex-1">
+        {{/* Award name */}}
+        <h3 class="text-xl font-bold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+          {{ $link := index . "url" }}
+          {{ if $link }}
+            <a href="{{ $link | safeURL }}" target="_blank" rel="noopener">{{ index . "title" | markdownify | emojify }}</a>
+          {{ else }}
+            {{ index . "title" | markdownify | emojify }}
+          {{ end }}
+        </h3>
+
+        {{/* Awarding body */}}
+        {{ with index . "awarder" }}
+        <p class="text-primary-600 dark:text-primary-400 font-medium mt-1">{{ . }}</p>
+        {{ end }}
+
+        {{/* Event and date */}}
+        {{ $event := index . "event" }}
+        {{ $date_value := index . "date" }}
+        {{ if or $event $date_value }}
+        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          {{ with $event }}{{ . }}{{ end }}
+          {{ if and $event $date_value }} &#8729; {{ end }}
+          {{ if $date_value }}
+            {{ $parsed := try (time $date_value) }}
+            <time>{{ if not $parsed.Err }}{{ $parsed.Value | time.Format $date_format }}{{ else }}{{ $date_value }}{{ end }}</time>
+          {{ end }}
+        </p>
+        {{ end }}
+
+        {{/* Description */}}
+        {{ with index . "summary" }}
+        <div class="prose dark:prose-invert max-w-none mt-3 text-gray-600 dark:text-gray-400 leading-relaxed">
+          {{ . | emojify | $page.RenderString }}
+        </div>
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
+  </div>
+</div>
+{{ end }}
